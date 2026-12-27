@@ -2,6 +2,24 @@
 // Use native controls if this script is unavailable.
 function attachFilmControls(player) {
   const wrap = player.parentElement;
+  const largeText = document.createElement('div');
+  largeText.className = 'film-captions';
+  largeText.setAttribute('aria-hidden', 'true');
+  const refreshCaption = t => {
+    const list = player.cuesForReading;
+    if (!list) return;
+    const cue = list.find(c => t >= c[0] && t < c[1]);
+    const text = cue ? cue[2] : '';
+    if (text !== largeText.textContent) largeText.textContent = text;
+    largeText.classList.toggle('show-credits', t > list[list.length - 1][1] + .04);
+  };
+  if (player.requestVideoFrameCallback) {
+    const frame = (now, data) => {
+      refreshCaption(data.mediaTime);
+      player.requestVideoFrameCallback(frame);
+    };
+    player.requestVideoFrameCallback(frame);
+  }
   const tools = document.createElement('div');
   tools.className = 'film-controls';
   const glyph = d => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + d + '"/></svg>';
@@ -60,6 +78,7 @@ function attachFilmControls(player) {
   const sync = () => {
     const d = Number.isFinite(player.duration) ? player.duration : Number(player.dataset.duration || 0);
     const t = Number.isFinite(player.currentTime) ? player.currentTime : 0;
+    refreshCaption(t);
     seek.max = d || 1;
     seek.value = t;
     seek.disabled = !player.readyState;
@@ -91,7 +110,7 @@ function attachFilmControls(player) {
   });
   tools.append(playButton,time,seek,soundButton,speed,fullButton);
   sync();
-  wrap.append(tools);
+  wrap.append(largeText, tools);
   wrap.classList.add('film-player');
   player.controls = false;
 }

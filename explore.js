@@ -41,6 +41,7 @@ if (typeof film.showModal === 'function') {
     if (!movie.hasAttribute('src')) {
       movie.poster = 'media/Nutus-Preview.jpg';
       movie.preload = 'metadata';
+      movie.cuesForReading = [[1.199,4.589,"What can a single dot tell you about a flatworm?"],[5.561,8.31,"It tells you where the center is."],[8.31,10.42,"What about the bend?"],[10.561,12.18,"Trace the outline."],[12.18,15.42,"Then follow the midline from end to end."],[16.09,19.74,"Position and posture from the same recording."]];
       movie.src = launch.href;
       if (typeof attachFilmControls === 'function') attachFilmControls(movie);
     }
