@@ -19,3 +19,7 @@ The separate [interactive illustration](https://ethereaty.github.io/#nutus) uses
 The diagrams show [two five-taxon trees](https://github.com/Ethereaty/Arkhe/blob/39b5fab/docs/readme-example/README.md#compare-the-two-runs) from public records. They preserve the branching order and internal support values. Line lengths are for layout. Neither run resolves the disputed branch.
 
 The Nutus and Arkhe marks are from their respective repositories. The self-hosted fonts are Bitter and Source Sans 3. Their license files are in `fonts/`.
+
+## Figures for GitHub
+
+The light and dark figures in [figures](figures/) also appear on the [profile](https://github.com/Ethereaty) and the [Nutus project page](https://github.com/Ethereaty/Nutus). The tree comparison comes from the [profile artwork](https://github.com/Ethereaty/Ethereaty/tree/c2f4121/assets). The flatworm, measurement and workflow illustrations come from the [Nutus artwork](https://github.com/Ethereaty/Nutus/tree/2cae709/docs/assets). Keep the two color versions together when updating a figure.
