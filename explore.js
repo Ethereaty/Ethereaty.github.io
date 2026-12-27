@@ -29,3 +29,48 @@ for (const key of ['a', 'b']) {
       panel.querySelector('svg').getAttribute('aria-label');
   });
 }
+
+const film = byId('film-dialog');
+const launch = byId('nutus-preview');
+const movie = byId('nutus-video');
+if (typeof film.showModal === 'function') {
+  const hash = '#nutus-preview';
+  launch.setAttribute('aria-haspopup','dialog');
+  launch.setAttribute('aria-controls',film.id);
+  function openFilm(play) {
+    if (!movie.hasAttribute('src')) {
+      movie.poster = 'media/Nutus-Preview.jpg';
+      movie.preload = 'metadata';
+      movie.src = launch.href;
+      if (typeof attachFilmControls === 'function') attachFilmControls(movie);
+    }
+    if (!film.open) film.showModal();
+    if (play) movie.play().catch(() => {});
+  }
+  launch.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    e.preventDefault();
+    openFilm(true);
+  });
+  byId('close-film').addEventListener('click', () => film.close());
+  film.addEventListener('click', e => {
+    if (e.target !== film) return;
+    const r = film.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) film.close();
+  });
+  film.addEventListener('close', () => {
+    movie.pause();
+    if (movie.readyState) movie.currentTime = 0;
+    byId('film-transcript').open = false;
+    if (location.hash === hash) {
+      try { history.replaceState(null, '', '#nutus'); } catch { location.hash = 'nutus'; }
+      byId('nutus').scrollIntoView();
+    }
+    launch.focus({preventScroll:true});
+  });
+  window.addEventListener('hashchange', () => {
+    if (location.hash === hash) openFilm(false);
+    else if (film.open) film.close();
+  });
+  if (location.hash === hash) openFilm(false);
+}

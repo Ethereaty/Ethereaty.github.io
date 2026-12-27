@@ -1,0 +1,20 @@
+.film-player{--film-bg:#f2efea;--film-text:#3a3434;--film-hover:#e3dbd4;--film-line:#e0dad3;--film-accent:#83394b;container-type:inline-size}
+@media(prefers-color-scheme:dark){.film-player{--film-bg:#393538;--film-text:#fff9f4;--film-hover:#56484e;--film-line:#4e474a;--film-accent:#efafc1}}
+.film-player video{cursor:pointer;background:#fcfbf8;object-fit:contain}
+.film-controls{box-sizing:border-box;background:var(--film-bg);color:var(--film-text);border-top:1px solid var(--film-line);display:flex;align-items:center;gap:10px;padding:6px 10px;font-size:16px;line-height:1.1;font-variant-numeric:tabular-nums}
+.film-controls button,.film-controls select{box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:inherit;cursor:pointer;background:none;border:none;font:600 16px/1.1 Source,system-ui,sans-serif;border-radius:5px;min-height:37px;padding:8px;margin:0;width:auto}
+.film-controls button{width:39px;flex-shrink:0}
+.film-controls button[hidden]{display:none}
+.film-controls svg{width:20px;height:20px;fill:currentColor;display:block}
+.film-controls .film-play{color:var(--film-accent)}
+.film-controls option{background:var(--film-bg);color:var(--film-text)}
+.film-controls button:hover,.film-controls select:hover{background:var(--film-hover)}
+.film-controls input{margin:0 5px;min-width:45px;width:100%;flex:1;accent-color:var(--film-accent);cursor:pointer;min-height:34px}
+.film-controls .film-time{white-space:nowrap}
+.film-player :focus-visible{outline:3px solid var(--focus,#375f86);outline-offset:-2px}
+.film-player:fullscreen{display:flex;flex-direction:column;align-items:stretch;background:#141314;border:0;border-radius:0}
+.film-player:fullscreen video{min-height:0;flex:1 1 0%;height:0;max-height:none!important;background:#141314}
+.film-player:fullscreen .film-controls{flex-shrink:0;padding:10px max(20px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+@container (max-width:600px){.film-controls{gap:4px;padding:3px 4px;font-size:14px}.film-controls button{width:34px;min-height:38px;padding:6px}.film-controls select{font-size:14px;padding:5px 2px}.film-controls input{margin:0 3px}.film-controls svg{width:18px;height:18px}}
+@container (max-width:374px){.film-controls select{display:none}.film-controls{gap:2px}}
+@container (max-width:265px){.film-controls .film-time{display:none}}
