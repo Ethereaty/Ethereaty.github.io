@@ -2,11 +2,11 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Qi Zhong · Research projects</title>
-<meta name="description" content="Explore how a flatworm bends in place and why the same DNA records gave two different trees. Two research projects by Qi Zhong at Shenzhen University.">
+<meta name="description" content="Explore how to measure a flatworm’s posture and why the same DNA records gave two different trees. Two research projects by Qi Zhong at Shenzhen University.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://ethereaty.github.io/">
 <link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
-<script defer src="observations.js"></script><script defer src="explore.js"></script>
+<script defer src="explore.js"></script>
 <noscript><style>.requires-js{display:none!important}#tree-b[hidden]{display:block}</style></noscript>
 </head>
 <body>
@@ -16,39 +16,43 @@
 <nav aria-label="Projects"><a href="#nutus">Nutus</a><a href="#arkhe">Arkhe</a><a href="https://github.com/Ethereaty">GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3H13V12"/></svg></a></nav>
 </header>
 <main class="wrap" id="projects">
-<p class="intro">I’m a life sciences undergraduate at Shenzhen University. I’m interested in how cells acquire their identities during development and regeneration.</p>
+<p class="intro">I study life sciences at Shenzhen University. I’m interested in how cells acquire their identities during development and regeneration.</p>
 <section id="nutus" aria-labelledby="n-title">
 <div class="copy">
 <h2 id="n-title"><img src="nutus.svg" width="66" height="46" alt="">Nutus</h2>
 <h3>What does a position trace miss?</h3>
 <p>I cultured and filmed freshwater flatworms. They could bend and straighten almost in place. I built Nutus to track the outline and midline alongside the center of the body.</p>
-<p>Compare frames <strong>84</strong> and <strong>103</strong> in this synthetic example. The centers are only 0.039 mm apart. As the body bends, the straight distance between its ends shrinks relative to the length along the midline.</p>
+<p>A worm can hold a curl while its center stays almost still. Tracing the midline reveals the bend, even when very little changes between frames.</p>
 <div class="links"><a href="https://github.com/Ethereaty/Nutus">Nutus on GitHub</a><a href="https://github.com/Ethereaty/Nutus/blob/main/docs/studio.md">Studio guide</a></div>
 </div>
 <figure class="plate motion">
-<div class="topline"><b>Synthetic example</b><span id="current">Frame 103</span></div>
-<svg id="worm" role="img" aria-label="Synthetic body at frame 103 with a curved midline and a straight chord" viewBox="255 409 450 161">
-<g transform="translate(0.5 0.5)"><polygon id="outline" points="289.0,512.0 289.0,520.0 291.0,525.0 299.0,532.0 301.0,532.0 302.0,533.0 310.0,533.0 317.0,530.0 325.0,524.0 333.0,520.0 336.0,517.0 355.0,507.0 357.0,505.0 361.0,504.0 371.0,499.0 375.0,496.0 377.0,496.0 383.0,493.0 386.0,493.0 399.0,487.0 402.0,487.0 412.0,483.0 415.0,483.0 416.0,482.0 419.0,482.0 420.0,481.0 423.0,481.0 428.0,479.0 442.0,477.0 443.0,476.0 464.0,475.0 465.0,474.0 491.0,474.0 492.0,475.0 514.0,476.0 515.0,477.0 529.0,479.0 530.0,480.0 541.0,482.0 545.0,484.0 548.0,484.0 555.0,487.0 558.0,487.0 566.0,491.0 577.0,494.0 609.0,510.0 616.0,515.0 621.0,517.0 629.0,523.0 632.0,524.0 641.0,531.0 646.0,533.0 654.0,533.0 659.0,531.0 665.0,525.0 667.0,520.0 667.0,512.0 666.0,511.0 666.0,509.0 663.0,504.0 656.0,498.0 631.0,482.0 608.0,470.0 606.0,470.0 604.0,468.0 594.0,463.0 592.0,463.0 589.0,461.0 581.0,459.0 573.0,455.0 571.0,455.0 558.0,450.0 555.0,450.0 554.0,449.0 551.0,449.0 550.0,448.0 547.0,448.0 546.0,447.0 543.0,447.0 542.0,446.0 539.0,446.0 534.0,444.0 530.0,444.0 529.0,443.0 525.0,443.0 524.0,442.0 519.0,442.0 518.0,441.0 512.0,441.0 511.0,440.0 489.0,439.0 488.0,438.0 456.0,439.0 455.0,440.0 446.0,440.0 445.0,441.0 433.0,442.0 432.0,443.0 419.0,445.0 418.0,446.0 415.0,446.0 410.0,448.0 406.0,448.0 402.0,450.0 399.0,450.0 398.0,451.0 381.0,456.0 376.0,459.0 370.0,460.0 360.0,465.0 358.0,465.0 354.0,468.0 344.0,473.0 340.0,474.0 338.0,476.0 333.0,478.0 331.0,480.0 321.0,485.0 313.0,491.0 310.0,492.0 298.0,500.0 291.0,507.0"/>
-<polyline id="axis" points="291.78,526.3 298.61,521.62 305.44,516.93 312.04,511.97 319.08,507.63 326.07,503.2 333.0,498.68 340.21,494.64 347.4,490.55 354.8,486.85 362.21,483.14 369.68,479.61 377.36,476.57 384.98,473.36 392.91,471.03 400.77,468.41 408.7,466.1 416.66,463.94 424.69,462.03 432.85,460.91 440.91,459.12 449.09,458.31 457.23,457.08 465.51,457.0 473.72,456.43 481.95,456.09 490.11,457.0 498.39,457.01 506.56,458.06 514.72,459.0 522.8,460.6 530.92,461.88 538.98,463.66 546.98,465.67 554.89,468.06 562.77,470.6 570.62,473.2 578.36,476.12 586.01,479.26 593.48,482.78 600.99,486.25 608.38,489.98 615.59,494.0 622.88,497.92 629.92,502.27 636.94,506.64 643.83,511.22 650.55,516.04 657.35,520.77 664.14,525.51"/>
-<polyline id="chord" points="291.78,526.3 664.14,525.51"/></g>
-<circle id="center" cx="478.575" cy="480.163" r="4.2"/>
-<path class="bar" d="M549 552v5h100v-5"/><text class="scale" x="657" y="560" text-anchor="start">1 mm</text></svg>
-<div class="readout"><div class="key"><span>Chord</span> / <span>arc</span></div><output id="value" for="frame">0.918</output></div>
-<div class="trace">
- <div class="labels"><span>1.00</span><span>0.90</span></div>
- <div class="trace-inner">
- <svg aria-hidden="true" viewBox="0 0 440 84" preserveAspectRatio="none">
- <path class="rules" d="M0 6H440M0 42H440M0 78H440"/>
- <polyline class="series" points="0,17.68 5,18.85 10,23.39 15,26.19 20,31.14 25,36.08 30,41.08 35,41.70 40,44.44 45,49.76 50,51.33 55,55.00 60,58.27 65,61.31 70,61.89 75,64.81 80,63.08 85,64.38 90,64.67 95,63.77 100,61.23 105,58.44 110,57.10 115,54.19 120,51.92 125,47.46 130,45.79 135,43.02 140,37.35 145,33.09 150,29.10 155,26.88 160,22.20 165,19.06 170,15.51 175,11.93 180,9.96 185,7.32 190,6.44 195,8.64 200,11.42 205,15.91 210,16.96 215,21.78 220,24.23 225,28.44 230,31.65 235,36.25 240,39.25 245,44.37 250,47.57 255,51.58 260,55.50 265,56.76 270,59.33 275,61.72 280,63.53 285,65.13 290,65.09 295,64.98 300,63.45 305,64.02 310,61.90 315,61.38 320,58.78 325,56.13 330,53.28 335,49.11 340,44.92 345,42.91 350,37.84 355,34.01 360,29.99 365,25.78 370,23.05 375,18.65 380,16.82 385,13.31 390,9.53 395,7.32 400,6.88 405,9.05 410,11.09 415,14.38 420,18.64 425,19.85 430,23.56 435,28.66 440,31.87"/>
- <path id="cursor" d="M285 0V84"/>
- </svg>
- <span id="sample" style="left:64.7727%;top:77.54%"></span>
- <input class="requires-js" id="frame" type="range" min="46" max="134" step="1" value="103" aria-label="Source frame" aria-describedby="frame-help">
- <div class="limits"><span>46</span><span>Source frame</span><span>134</span></div>
- </div></div>
-<div class="switch requires-js" role="group" aria-label="Compare two postures">
-<button type="button" id="f84" aria-pressed="false">Frame 84</button><button type="button" id="f103" aria-pressed="true">Frame 103</button></div>
-<figcaption id="frame-help"><span class="requires-js">Drag across the curve or choose a frame. </span>The white dot marks the area centroid, which can fall outside the body. <a href="https://github.com/Ethereaty/Nutus/blob/main/docs/figure-notes.md">Figure notes</a></figcaption>
+<div class="topline"><b>Reading a flatworm’s posture</b><span>Illustration</span></div>
+<svg id="worm" role="img" aria-label="Illustration of a golden flatworm with paired eyes, lateral head lobes and a tapered tail. The white dot shows its centroid." viewBox="10 0 530 230"><g stroke-linecap="round" stroke-linejoin="round">
+ <path id="animal" class="drawing" d="M52 191 C81 193 109 175 132 151 C165 115 187 97 232 96 C277 95 300 118 337 108 C359 102 373 88 374 79 C374 70 356 65 358 55 C360 44 379 46 400 40 C420 35 437 24 451 28 C467 32 475 50 482 68 C489 86 506 99 499 109 C492 119 474 107 464 111 C451 117 444 145 416 165 C377 193 334 193 286 181 C251 172 224 155 196 160 C163 165 144 193 111 201 C85 208 61 201 51 196 Q46 192 52 191Z" fill="#edb35f" stroke="var(--edge)" stroke-width="3.6"/>
+ <path d="M68 195 C119 189 141 152 173 129 C219 96 259 113 291 122 C327 132 363 125 383 95 C398 73 375 64 371 56 C393 58 432 33 448 36 C467 39 470 74 490 99 C465 86 449 111 438 126 C413 161 380 174 348 174 C298 174 262 146 218 146 C168 146 139 205 68 195Z" fill="#ffe1a3"/>
+ <path d="M137 177 C164 149 190 128 217 127 C252 124 286 144 318 145 C355 147 383 124 398 104 C385 138 351 162 309 155 C265 147 222 114 173 153Z" fill="#f2c781"/>
+ <path d="M371 55 C399 53 432 33 447 36 M457 39 Q465 44 468 54 M390 142 Q401 136 409 127" stroke="#fff2cd" stroke-width="4" fill="none"/>
+ <g fill="#a66a39" opacity=".67">
+ <circle cx="167" cy="130" r="2.4"/><circle cx="182" cy="126" r="3"/><circle cx="199" cy="115" r="1.7"/><circle cx="224" cy="106" r="2.5"/><circle cx="231" cy="111" r="1.6"/><circle cx="277" cy="126" r="2.2"/><circle cx="285" cy="121" r="1.8"/><circle cx="311" cy="172" r="2.5"/><circle cx="320" cy="170" r="1.6"/><circle cx="357" cy="180" r="2.5"/><circle cx="374" cy="176" r="1.8"/><circle cx="387" cy="164" r="3"/><circle cx="413" cy="150" r="2.2"/><circle cx="423" cy="133" r="3"/><circle cx="430" cy="136" r="1.6"/>
+ </g>
+ <g class="face" transform="translate(432 70) rotate(21)">
+ <g fill="#fff4d8"><ellipse cx="-20" cy="0" rx="9.7" ry="12"/><ellipse cx="20" cy="0" rx="9.7" ry="12"/></g>
+ <g fill="#453739"><ellipse cx="-18" cy="0" rx="5.4" ry="7"/><ellipse cx="18" cy="0" rx="5.4" ry="7"/></g>
+ <g fill="white"><circle cx="-19.5" cy="-2.5" r="1.9"/><circle cx="16.5" cy="-2.5" r="1.9"/></g>
+ <path d="M-34 10h7 M27 10h7" stroke="#ce8267" stroke-width="6"/>
+ <path d="M-8 13 Q0 23 8 13" fill="none" stroke="var(--edge)" stroke-width="3.5"/>
+ </g>
+</g><g font-family="Arial, sans-serif" font-size="18" font-weight="500" stroke-linejoin="round" stroke-linecap="round" fill="var(--ink)"><g class="layer" id="layer-position" style="display:inline"><path d="M315 119 L265 54 H179" stroke="var(--slate)" stroke-width="1.8" fill="none"/>
+ <circle cx="320.5" cy="124.97" r="7.5" stroke="#4b5768" stroke-width="3.6" fill="white"/>
+ <text x="179" y="45">Centroid</text></g><g class="layer" id="layer-outline" style="display:none"><path d="M52 191 C81 193 109 175 132 151 C165 115 187 97 232 96 C277 95 300 118 337 108 C359 102 373 88 374 79 C374 70 356 65 358 55 C360 44 379 46 400 40 C420 35 437 24 451 28 C467 32 475 50 482 68 C489 86 506 99 499 109 C492 119 474 107 464 111 C451 117 444 145 416 165 C377 193 334 193 286 181 C251 172 224 155 196 160 C163 165 144 193 111 201 C85 208 61 201 51 196 Q46 192 52 191Z" stroke="#8b4142" stroke-width="5" fill="none"/>
+ <path d="M222 96 L180 55 H118" stroke="var(--slate)" stroke-width="1.8" fill="none"/>
+ <circle cx="222" cy="96" r="4" fill="#8b4142"/><text x="118" y="45">Outline</text></g><g class="layer" id="layer-midline" style="display:none"><path d="M50 193 C130 214 154 124 224 127 C265 129 310 167 369 144 C406 130 425 92 449 28" fill="none" stroke="#784554" stroke-width="4"/>
+ <path d="M222 127 L175 55 H102" stroke="var(--slate)" stroke-width="1.8" fill="none"/>
+ <circle cx="222" cy="127" r="5" fill="#784554"/><text x="102" y="45">Midline</text></g></g></svg>
+<div class="switch requires-js" role="group" aria-label="Choose a measurement">
+<button type="button" data-view="position" aria-pressed="true">Position</button><button type="button" data-view="outline" aria-pressed="false">Outline</button><button type="button" data-view="midline" aria-pressed="false">Midline</button>
+</div>
+<figcaption id="reading" aria-live="polite">The white dot marks the center of the silhouette. It tells you where the animal is, but gives no measure of the bend.</figcaption>
 </figure>
 </section>
 <section id="arkhe" aria-labelledby="a-title">
