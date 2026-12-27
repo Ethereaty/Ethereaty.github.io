@@ -31,26 +31,52 @@ for (const key of ['a', 'b']) {
 }
 
 const film = byId('film-dialog');
-const launch = byId('nutus-preview');
+const launch = byId('nutus-showcase');
 const movie = byId('nutus-video');
 if (typeof film.showModal === 'function') {
-  const hash = '#nutus-preview';
+  const hash = '#nutus-showcase';
+  const filmLink = () => {
+    if (location.hash === '#nutus-preview') {
+      try { history.replaceState(null, '', hash); } catch { return true; }
+    }
+    return location.hash === hash;
+  };
   launch.setAttribute('aria-haspopup','dialog');
   launch.setAttribute('aria-controls',film.id);
   function openFilm(play) {
     if (!movie.hasAttribute('src')) {
-      movie.poster = 'media/Nutus-Preview.jpg';
+      movie.poster = 'media/Nutus-Showcase.jpg';
       movie.preload = 'metadata';
-      movie.cuesForReading = [[1.199,4.589,"What can a single dot tell you about a flatworm?"],[5.561,8.31,"It tells you where the center is."],[8.31,10.42,"What about the bend?"],[10.561,12.18,"Trace the outline."],[12.18,15.42,"Then follow the midline from end to end."],[16.09,19.74,"Position and posture from the same recording."]];
+      movie.cuesForReading = [
+        [0.666, 3.33, "Watch this flatworm bend."],
+        [3.33, 6.326, "How far does the center of its body move?"],
+        [6.75, 9.42, "Watch again in slow motion."],
+        [9.42, 13.21, "This time, follow the little white dot."],
+        [13.678, 17.07, "The pink outline follows the edge of the body."],
+        [17.07, 20.308, "The gold line runs down the middle."],
+        [21.346, 25.386, "The dashed line connects the same two ends in a straight line."],
+        [26.657, 30.0, "Divide the straight distance by the length along the curve."],
+        [30.0, 33.337, "The ratio drops as the body bends."],
+        [33.687, 37.405, "In about a second, that ratio falls from almost"],
+        [37.405, 40.297, "one to about zero point seven three."],
+        [40.661, 42.27, "Pause at the bend."],
+        [42.27, 47.331, "Check that the line follows the body, especially near the tips."],
+        [47.636, 50.16, "The center moved about fifteen pixels."],
+        [50.16, 54.366, "That small shift alone tells us very little about the bend."]
+      ];
       movie.src = launch.href;
       if (typeof attachFilmControls === 'function') attachFilmControls(movie);
     }
-    if (!film.open) film.showModal();
+    if (!film.open) {
+      film.showModal();
+      film.scrollTop = 0;
+    }
     if (play) movie.play().catch(() => {});
   }
   launch.addEventListener('click', e => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
     e.preventDefault();
+    try { history.replaceState(null, '', hash); } catch { /* Direct file links still work. */ }
     openFilm(true);
   });
   byId('close-film').addEventListener('click', () => film.close());
@@ -63,15 +89,15 @@ if (typeof film.showModal === 'function') {
     movie.pause();
     if (movie.readyState) movie.currentTime = 0;
     byId('film-transcript').open = false;
-    if (location.hash === hash) {
+    if (filmLink()) {
       try { history.replaceState(null, '', '#nutus'); } catch { location.hash = 'nutus'; }
       byId('nutus').scrollIntoView();
     }
     launch.focus({preventScroll:true});
   });
   window.addEventListener('hashchange', () => {
-    if (location.hash === hash) openFilm(false);
+    if (filmLink()) openFilm(false);
     else if (film.open) film.close();
   });
-  if (location.hash === hash) openFilm(false);
+  if (filmLink()) openFilm(false);
 }

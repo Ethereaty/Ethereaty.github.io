@@ -6,9 +6,13 @@ This site presents two examples from public research software. The illustrations
 
 ## Nutus
 
-The interactive [flatworm illustration](https://ethereaty.github.io/#nutus) shows three ways to describe a body in an overhead image. It is original artwork, with an area centroid computed from its vector silhouette and a hand-drawn midline. It contains no animal study recordings. The [measurement guide](https://github.com/Ethereaty/Nutus/blob/main/CAPABILITIES.md) explains the evidence and limitations of the actual tracker.
+The [58-second showcase](https://ethereaty.github.io/#nutus-showcase) follows one recorded flatworm through a bend. The white dot tracks the center of the silhouette. The pink outline and gold midline show how the shape changes. The replay keeps the camera coordinates fixed.
 
-The [23-second preview](https://ethereaty.github.io/#nutus-preview) uses two original flatworm drawings. The centroid comes from the illustrated silhouette. The two poses illustrate the measurement concept and contain no study data. The film has English AI narration, a piano score and on-screen captions. Open the transcript in the player or download the [English caption file](media/Nutus-Preview.en.vtt).
+Nutus divides the straight distance between the ends of the midline by the length along it. A straight path has a ratio of one. This clip illustrates the measurement in one animal. For evidence across animals and the limitations of the tracker, see the [measurement guide](https://github.com/Ethereaty/Nutus/blob/main/CAPABILITIES.md).
+
+The film includes English AI narration and on-screen captions. The player has a transcript and a downloadable [English caption file](media/Nutus-Showcase.en.vtt).
+
+The separate [interactive illustration](https://ethereaty.github.io/#nutus) uses original artwork. Its center is calculated from the area of the drawn silhouette. Its midline is hand-drawn.
 
 ## Arkhe
 

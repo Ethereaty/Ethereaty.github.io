@@ -5,10 +5,10 @@
 <meta name="description" content="Explore how to measure a flatworm’s posture and why the same DNA records gave two different trees. Two research projects by Qi Zhong at Shenzhen University.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://ethereaty.github.io/">
-<link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=2">
-<link rel="stylesheet" href="media/controls.css?v=2">
-<script defer src="media/controls.js?v=2"></script>
-<script defer src="explore.js?v=2"></script>
+<link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="media/controls.css?v=3">
+<script defer src="media/controls.js?v=3"></script>
+<script defer src="explore.js?v=3"></script>
 <noscript><style>.requires-js{display:none!important}#tree-b[hidden]{display:block}</style></noscript>
 </head>
 <body>
@@ -24,8 +24,9 @@
 <h2 id="n-title"><img src="nutus.svg" width="66" height="46" alt="">Nutus</h2>
 <h3>What does a position trace miss?</h3>
 <p>I cultured and filmed freshwater flatworms. They could bend and straighten almost in place. I built Nutus to track the outline and midline alongside the center of the body.</p>
-<p>A worm can hold a curl while its center stays almost still. Tracing the midline reveals the bend, even when very little changes between frames.</p>
-<div class="links"><a id="nutus-preview" href="media/Nutus-Preview.mp4" aria-label="Play the 23-second Nutus preview"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5 14 8 3.5 14.5Z"/></svg>Watch preview · 0:23</a><a href="https://github.com/Ethereaty/Nutus">Nutus on GitHub</a><a href="https://github.com/Ethereaty/Nutus/blob/main/docs/studio.md">Studio guide</a></div>
+<p>Watch the same second twice. Follow the white dot that marks the center, then look at the curve of the body.</p>
+<a id="nutus-showcase" href="media/Nutus-Showcase.mp4" aria-label="Watch Nutus track a real flatworm, 58 seconds"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5 14 8 3.5 14.5Z"/></svg>Watch the recording <span>0:58</span></a>
+<div class="links"><a href="https://github.com/Ethereaty/Nutus">Nutus on GitHub</a><a href="https://github.com/Ethereaty/Nutus/blob/main/docs/studio.md">Studio guide</a></div>
 </div>
 <figure class="plate motion">
 <div class="topline"><b>Reading a flatworm’s posture</b><span>Illustration</span></div>
@@ -92,10 +93,10 @@
 </main>
 <footer class="wrap"><span>I developed both tools with AI coding assistance.</span><a href="https://github.com/Ethereaty/Ethereaty.github.io#readme">Data and methods</a></footer>
 <dialog id="film-dialog" aria-labelledby="film-title">
-<div class="dialog-head"><h2 id="film-title">Nutus <span>·</span> What does a dot miss?</h2><button id="close-film" autofocus type="button" aria-label="Close preview"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3L17 17M3 17L17 3"/></svg></button></div>
-<div class="screen"><video id="nutus-video" preload="none" controls playsinline data-duration="23" aria-label="Illustrated flatworm with a centroid, outline and midline. English narration and captions." aria-describedby="spoken-text"></video></div>
+<div class="dialog-head"><h2 id="film-title">Nutus <span>·</span> How far did the center move?</h2><button id="close-film" autofocus type="button" aria-label="Close film"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3L17 17M3 17L17 3"/></svg></button></div>
+<div class="screen"><video id="nutus-video" preload="none" controls playsinline data-duration="58" aria-label="A real flatworm bends as Nutus traces its center, outline and midline. English narration and captions." aria-describedby="spoken-text"></video></div>
 <div class="dialog-actions"><details id="film-transcript"><summary>Transcript</summary>
-<p id="spoken-text">What can a single dot tell you about a flatworm? It tells you where the center is. What about the bend? Trace the outline. Then follow the midline from end to end. Position and posture from the same recording.</p></details>
-<div class="filelinks"><a href="media/Nutus-Preview.mp4">Open MP4</a><a href="media/Nutus-Preview.en.vtt" download>Captions</a></div></div>
+<div id="spoken-text"><p>Watch this flatworm bend. How far does the center of its body move? Watch again in slow motion. This time, follow the little white dot.</p><p>The pink outline follows the edge of the body. The gold line runs down the middle. The dashed line connects the same two ends in a straight line. Divide the straight distance by the length along the curve. The ratio drops as the body bends. In about a second, that ratio falls from almost one to about zero point seven three.</p><p>Pause at the bend. Check that the line follows the body, especially near the tips. The center moved about fifteen pixels. That small shift alone tells us very little about the bend.</p></div></details>
+<div class="filelinks"><a href="media/Nutus-Showcase.mp4">Open MP4</a><a href="media/Nutus-Showcase.en.vtt" download>Captions</a></div></div>
 </dialog>
 </body></html>
